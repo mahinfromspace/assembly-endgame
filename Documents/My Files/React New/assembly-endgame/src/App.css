@@ -1,0 +1,306 @@
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: auto;
+  background-color: #282726;
+}
+
+.wrapper {
+  background-color: grey;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 50rem;
+  max-width: 100%;
+  background-color: #282726;
+
+}
+
+.row-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 0
+}
+
+header {
+  /*! background-color: red; */
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 10rem;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  color: #c7c5c5;
+}
+
+header>h1 {
+  font-size: 2rem
+}
+
+header>p {
+  font-size: 1.25rem;
+  width: 68%;
+}
+
+@media screen and (max-width:768px) {
+
+
+
+  .wrapper {
+    min-height: 100dvh;
+    align-items: center;
+
+  }
+
+  .row-wrapper {
+    padding: 1rem 0
+  }
+
+  header {
+    gap: 1rem
+  }
+
+  header>p {
+    font-size: 1rem;
+    width: 68%;
+  }
+}
+
+@media screen and (max-width:768px) {
+  header>p {
+    font-size: 0.8rem;
+    width: 68%;
+  }
+}
+
+/* End of Header */
+.message-section {
+  /*! background-color: aquamarine; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 8rem;
+}
+
+.message-section>.lostMessage {
+  background-color: rgb(147, 3, 3);
+}
+
+.message-section>.winMessage {
+  background-color: rgb(3, 147, 53);
+}
+
+.message-section>.playingMessage {
+  background-color: rgb(122, 6, 143);
+}
+
+.message-section>.message {
+  color: #F9F4DA;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+  min-height: 5rem
+}
+
+.message>h6 {
+  font-size: 1.25rem;
+}
+
+@media screen and (max-width:768px) {
+  .message-section {
+    min-height: 6rem;
+    padding: 0rem 0 1.5rem 0
+  }
+
+  .message-section>.message {
+    width: 90%;
+
+  }
+}
+
+/* End of message */
+
+.languages {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.languageWrap {
+  /*! background-color: green; */
+  width: 70%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem
+}
+
+.languageWrap>.language-element {
+  padding: 0.6rem 1.5rem;
+  position: relative;
+  border-radius: 4px;
+
+}
+
+.lost::before {
+  content: "💀";
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  font-size: 0.85rem;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+
+}
+
+@media screen and (max-width:768px) {
+
+  .languageWrap {
+    width: 90%;
+  }
+
+  .languageWrap>.language-element {
+    padding: 0.3rem 0.7rem;
+  }
+}
+
+/* End of Language Section */
+.word-display {
+  /*! background-color: green; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.word-display-wrap {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem
+}
+
+.word-display-wrap>.letter {
+  background-color: #323232;
+  color: #F9F4DA;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #F9F4DA;
+  font-size: 0.8rem;
+  transition: transform 0.51s;
+}
+
+.word-display-wrap>.letter:hover {
+  transform: translateY(0.6rem);
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.keyboard-wrap {
+  width: 70%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.keyboard-wrap>.key {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px solid grey;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background-color: #FCBA29;
+  color: #282726;
+  transition: scale 1s;
+}
+
+.keyboard-wrap>.key:active {
+  transform: scale(1.2);
+}
+
+
+
+.keyboard-wrap>.key:disabled {
+  opacity: 0.8
+}
+
+.keyboard-wrap>.correct {
+  background-color: green;
+  color: #F9F4DA
+}
+
+.keyboard-wrap>.wrong {
+  background-color: red;
+  color: #F9F4DA
+}
+
+@media screen and (max-width:768px) {
+  .keyboard-wrap {
+    width: 95%;
+  }
+
+  .keyboard-wrap>.key {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+
+
+.gameControl {
+  margin-top: 1.5rem;
+  min-height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.gameControl>button {
+  padding: 0.8rem 2rem;
+  border: none;
+  background-color: #FCBA29;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: transform 1s;
+}
+
+.gameControl>button:active {
+  transform: scale(1.2);
+}
